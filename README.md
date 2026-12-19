@@ -69,6 +69,16 @@ Use `check` as a CI step: **0** stable, **1** changed output or exception after 
 | `lines` | Comments, multiline data, CRLF and bare CR | Dispatch at the blank line |
 | `responses` | Named text deltas and completion | Event-specific handling |
 
+## Check parallel tool calls, including the right answer
+
+```sh
+node --test examples/tools.test.mjs
+```
+
+This [runnable example](examples/tools.test.mjs) reads a Web `Response` and checks two final tool arguments under ordered, reversed and separate fragments. It scans every single byte cut plus two chunk schedules for each stream. Replace `readCalls` with your own response consumer and keep the independent expected value.
+
+Why assert an expected value too? A parser can consistently assign one call's arguments to another. With identical argument shapes, both JSON objects can still be valid. Matching the uncut result alone would miss the mistake. Accumulate by `tool_calls[].index`, including when only one call appears in a read.
+
 ## Take one failure to another language
 
 Click **Replay JSON** in the lab or run:

@@ -53,6 +53,12 @@ node chunkward.mjs check adapter.mjs --fixture chat --plan 138 --json
 
 用 Python 标准库重放网页下载的文件：`python examples/replay.py chunkward-chat-138.json`。或者直接运行 `node chunkward.mjs export 138 | python examples/replay.py`。
 
+## 验证并行工具参数没有串位
+
+运行 `node --test examples/tools.test.mjs`。这个[完整示例](examples/tools.test.mjs)读取 Web `Response`，对同序、逆序、分次返回的两组工具参数分别扫描字节切点，并检查独立定义的预期结果。把 `readCalls` 换成自己的客户端入口即可。
+
+工具参数即使拼错，也可能仍然是合法 JSON。例如两组数据都是城市名，出发地与目的地对调后依然能解析。仅检查整包与分块是否一致就会漏报。应按 `tool_calls[].index` 累积参数，同时检查它们确实属于正确的调用。
+
 ## 如何判断结果
 
 退出码 `0` 表示本次方案结果一致，`1` 表示分块后出现差异或异常，`2` 表示参数、环境或整包基准有问题。**一致不代表正确**：如果解析器始终返回空串，也可能通过。请额外断言期望值。单切点扫描不等于覆盖所有分块组合，也不模拟延迟、断网或真实模型。
