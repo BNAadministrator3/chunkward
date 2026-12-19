@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Split one AI reply at every byte. Inspect UTF-8, SSE and parallel tool-call failures and download a replay. Runs in the browser.">
+  <meta name="theme-color" content="#faf9f4">
+  <title>Chunkward — AI stream boundary lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M0 3h9v26H0zM13 3h9v11h-9zM13 18h9v11h-9zM26 3h9v26h-9z"/><path stroke="#ff603c" stroke-width="3" d="M10 16h15"/></svg>Chunkward</div>
+    <span class="kicker">AI stream lab / 01</span>
+    <a href="https://github.com/BNAadministrator3/chunkward">GitHub ↗</a>
+  </header>
+  <main>
+    <h1>Same bytes. <em>Different reply.</em></h1>
+    <p class="lede">The bytes never change. Move the cut and see what your decoder loses.</p>
+    <noscript>This lab needs JavaScript. You can also run the CLI with Node.js.</noscript>
+    <section class="panel">
+      <div class="settings">
+        <label>Fixture <select id="fixture" aria-label="Stream fixture"></select></label>
+        <div class="modes" role="group" aria-label="Decoder behavior">
+          <button data-mode="reset">Reset UTF-8</button><button data-mode="frames">Reset SSE</button><button data-mode="buffered">Keep both</button>
+        </div>
+      </div>
+      <div class="scan">
+        <div class="stats"><h2 id="headline" aria-live="polite"></h2><div class="legend"><span>Stable</span><span>Mismatch</span></div></div>
+        <div id="map" aria-hidden="true"></div>
+        <div class="axis"><span>1</span><span id="summary"></span><span id="end"></span></div>
+        <div class="controls">
+          <label for="cut">Cut <output id="position"></output></label>
+          <input type="range" min="1" id="cut" aria-label="Cut after byte">
+          <button id="next">Next mismatch →</button>
+        </div>
+      </div>
+      <div class="lens">
+        <div class="line"><strong>Byte lens</strong><div class="hex"><span id="before"></span><b>╱</b><span id="after"></span></div><span id="state"></span></div>
+        <div class="comparison">
+          <div><h3>Whole reply</h3><pre id="whole"></pre></div>
+          <div><h3>After the cut</h3><pre id="observed"></pre></div>
+        </div>
+      </div>
+    </section>
+    <div class="note"><p id="advice"></p><div class="actions"><button id="share">Copy link</button><button id="save">↓ Replay JSON</button></div></div>
+    <section class="run"><h2>Try your own parser</h2><p>Clone the repository and swap the example for a local module that takes an array of byte chunks and returns JSON.</p><code id="command"></code></section>
+  </main>
+  <footer><span>Synthetic fixtures · No API keys · Local computation</span><a href="https://github.com/BNAadministrator3/chunkward/blob/main/README.zh-CN.md">中文指南 ↗</a></footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

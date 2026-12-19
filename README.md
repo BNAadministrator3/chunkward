@@ -1,0 +1,88 @@
+# Chunkward
+
+**Find the byte that breaks your AI streaming client.** Feed your parser the same reply in different chunks, then turn the first failure into a regression test. No model, API key, proxy or package install.
+
+[Open the interactive lab](https://bnaadministrator3.github.io/chunkward/) · [Download the offline lab](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [中文说明](README.zh-CN.md)
+
+```text
+one read      Meet me at 月台 🚲 at 6.
+two reads     Meet me at ���台 🚲 at 6.
+                       E6 | 9C 88     ← cut after byte 138, inside 月
+```
+
+An HTTP read can end inside a character, a line, or a tool argument. Your model didn't change its mind. The client forgot what it had already read.
+
+![The lab marks seven single cuts in orange and shows the damaged text at byte 138](media/lab.png)
+
+## Break it in 30 seconds
+
+Use Node.js 20+ in a clone. No `npm install` step.
+
+```sh
+git clone https://github.com/BNAadministrator3/chunkward.git
+cd chunkward
+node chunkward.mjs demo
+```
+
+The first command inside the repo **intentionally exits 1**. Its decoder starts over on every read. On the 417-byte fixture, 7 of 416 single cuts break the text. The CLI also tries uneven chunks and one byte at a time. The latter fails too: **8 of 418 plans**.
+
+```sh
+node chunkward.mjs demo buffered
+node chunkward.mjs check examples/response.mjs --fixture tools
+node chunkward.mjs check examples/stream.mjs --fixture lines
+```
+
+These should pass. The [buffered control](docs/core.mjs) is deliberately simple; the [incremental example](examples/stream.mjs) dispatches complete SSE payloads before the stream ends.
+
+## Test your code, not our demo
+
+Write a local `adapter.mjs` next to the CLI. Create fresh parser state **on every call**. Return just the observable output: text, ordered tool arguments, final state, or a sequence of UI updates. Leave out clocks, random IDs and read counts.
+
+```js
+import { asResponse } from './docs/core.mjs';
+import { consumeReply } from './your-client.mjs';
+
+export default async function adapter(chunks) {
+  const response = asResponse(chunks);
+  return await consumeReply(response);
+}
+```
+
+`asResponse` supplies a real Web `Response` with an SSE content type, not a network request. Already accept `Uint8Array[]`? Export that function directly. [Here is a complete runnable adapter.](examples/response.mjs)
+
+```sh
+node chunkward.mjs check adapter.mjs --fixture chat --first
+node chunkward.mjs check adapter.mjs --fixture chat --plan 138 --json
+node chunkward.mjs check adapter.mjs --input synthetic.bin --plan mixed
+```
+
+Use `check` as a CI step: **0** stable, **1** changed output or exception after splitting, **2** invalid setup or failed whole-input baseline. `--first` stops at the earliest failing plan. `--json` includes the baseline, failed plans and first observation. Only use trusted adapters: they run as ordinary local code. Errors and JSON output can contain fixture data. Never share real transcripts or credentials.
+
+| Fixture | What crosses the boundary | What to assert |
+| --- | --- | --- |
+| `chat` | CJK characters, an emoji, a final marker | Text and completion |
+| `tools` | Two interleaved calls completed in reverse order | Arguments accumulated by index |
+| `lines` | Comments, multiline data, CRLF and bare CR | Dispatch at the blank line |
+| `responses` | Named text deltas and completion | Event-specific handling |
+
+## Take one failure to another language
+
+Click **Replay JSON** in the lab or run:
+
+```sh
+node chunkward.mjs export 138 | python examples/replay.py
+```
+
+The Python standard-library example reads the exact 138 + 279 bytes, demonstrates the broken decoder and checks a stateful one. You can also run `python examples/replay.py chunkward-chat-138.json` with the browser download. The artifact is plain data: `chunksHex` holds one hex string per read; `expected` is the synthetic fixture's semantic result, not your adapter's output. [Packet format and test design →](GUIDE.md)
+
+## What a green run means
+
+The adapter returned equivalent JSON for the plans tested. It can still be **consistently wrong**. Assert expected content separately or pass `expected` to the [library API](GUIDE.md). This is not a provider emulator, a latency benchmark, or an exhaustive search over all combinations of cuts. The fixtures are small, invented protocol subsets.
+
+Run `node --test` for the regression suite. Build a new standalone HTML file with `node scripts/pack.mjs chunkward.html`. No third-party runtime assets or telemetry. The hosted demo is served by GitHub Pages; the offline file needs no server.
+
+## Have a split we missed?
+
+An especially useful report is a **small invented byte sequence** with a cut, the intended result and the observed result. [Report a case](https://github.com/BNAadministrator3/chunkward/issues/new?template=boundary.md) or read [the contribution rules](CONTRIBUTING.md). No production data, please.
+
+[License](LICENSE) · [Provenance](PROVENANCE.md)

@@ -1,0 +1,10 @@
+{
+  "name": "chunkward",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find byte boundaries that break AI streaming clients.",
+  "engines": { "node": ">=20" },
+  "exports": "./docs/core.mjs",
+  "scripts": { "test": "node --test" }
+}
