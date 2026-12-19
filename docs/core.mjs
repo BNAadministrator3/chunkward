@@ -179,3 +179,66 @@ export function replay(bytes, plan, expected) {
     Array.from(chunk, byte => byte.toString(16).padStart(2, '0')).join(''));
   return { format: 'chunkward/1', plan, chunksHex, expected };
 }
+
+export function regression(name, cut, language) {
+  const bytes = bytesFor(name);
+  if (!Number.isInteger(cut)) throw new TypeError('Select a single byte offset');
+  const { chunksHex } = replay(bytes, cut);
+  const reads = JSON.stringify(chunksHex, null, 2);
+  const golden = JSON.stringify(events(samples[name].wire), null, 2);
+  const title = `${name} at byte ${cut}`;
+  if (language === 'node') return String.raw`import assert from 'node:assert/strict';
+import test from 'node:test';
+
+const chunks = ${reads}.map(hex => new Uint8Array(Buffer.from(hex, 'hex')));
+const expected = ${golden};
+
+function parse(parts) {
+  const decoder = new TextDecoder();
+  const text = parts.map(part => decoder.decode(part, { stream: true })).join('') + decoder.decode();
+  return text.replace(/\r\n?/g, '\n').split('\n\n').slice(0, -1).flatMap(block => {
+    const lines = block.split('\n').filter(line => line.startsWith('data:'));
+    return lines.length ? [lines.map(line => line.slice(5).replace(/^ /, '')).join('\n')] : [];
+  });
+}
+
+test('${title}: whole input matches the fixture', async () => {
+  assert.deepEqual(await parse([new Uint8Array(Buffer.concat(chunks))]), expected);
+});
+
+test('${title}: splitting does not change the result', async () => {
+  assert.deepEqual(await parse(chunks), expected);
+});
+`;
+  if (language === 'python') return String.raw`import codecs
+import unittest
+
+CHUNKS = [bytes.fromhex(part) for part in ${reads}]
+EXPECTED = ${golden}
+
+
+def parse(parts):
+    decoder = codecs.getincrementaldecoder('utf-8')()
+    text = ''.join(decoder.decode(part) for part in parts) + decoder.decode(b'', final=True)
+    blocks = text.replace('\r\n', '\n').replace('\r', '\n').split('\n\n')
+    payloads = []
+    for block in blocks[:-1]:
+        lines = [line[5:].removeprefix(' ') for line in block.split('\n') if line.startswith('data:')]
+        if lines:
+            payloads.append('\n'.join(lines))
+    return payloads
+
+
+class BoundaryTest(unittest.TestCase):
+    def test_whole(self):
+        self.assertEqual(parse([b''.join(CHUNKS)]), EXPECTED, '${title}')
+
+    def test_split(self):
+        self.assertEqual(parse(CHUNKS), EXPECTED, '${title}')
+
+
+if __name__ == '__main__':
+    unittest.main()
+`;
+  throw new RangeError('Select node or python');
+}

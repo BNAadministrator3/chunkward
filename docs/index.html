@@ -17,7 +17,7 @@
   </header>
   <main>
     <h1>Same bytes. <em>Different reply.</em></h1>
-    <p class="lede">The bytes never change. Move the cut and see what your decoder loses.</p>
+    <p class="lede">Find a broken read. Take home a <a href="#test-kit" id="jump">Python or Node.js regression test</a>.</p>
     <noscript>This lab needs JavaScript. You can also run the CLI with Node.js.</noscript>
     <section class="panel">
       <div class="settings">
@@ -45,7 +45,18 @@
       </div>
     </section>
     <div class="note"><p id="advice"></p><div class="actions"><button id="share">Copy link</button><button id="save">↓ Replay JSON</button></div></div>
-    <section class="run"><h2>Try your own parser</h2><p>Clone the repository and swap the example for a local module that takes an array of byte chunks and returns JSON.</p><code id="command"></code></section>
+    <section class="run" id="test-kit">
+      <h2>Turn this cut into a test</h2>
+      <p id="case-label"></p>
+      <div class="kit">
+        <label>Runtime<select id="language"><option value="python">Python 3.9+</option><option value="node">Node.js 20+</option></select></label>
+        <button id="download-test">↓ Save test</button>
+      </div>
+      <code id="run-test"></code>
+      <details><summary>Inspect test source</summary><pre id="source"></pre></details>
+      <p>The example keeps both reads intact and checks the SSE data payloads, not the simulated decoder above. Replace <strong>parse</strong> with your client. If it returns another shape, adjust the expected result too.</p>
+    </section>
+    <section class="run"><h2>Scan every cut</h2><p>Clone the repository and swap the example for a local module that takes an array of byte chunks and returns JSON.</p><code id="command"></code></section>
   </main>
   <footer><span>Synthetic fixtures · No API keys · Local computation</span><a href="https://github.com/BNAadministrator3/chunkward/blob/main/README.zh-CN.md">中文指南 ↗</a></footer>
   <script type="module" src="app.mjs"></script>

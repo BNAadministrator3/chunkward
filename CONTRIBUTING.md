@@ -1,11 +1,9 @@
-# Bring a boundary, not a transcript
+# Contributing a regression case
 
 Start with an issue describing one deterministic, synthetic example. A useful report fits on a postcard: fixture name, offset, expected output, observed output, and runtime. Please do not include logs from a real service, customer data, links to private repos or credentials.
 
-For a change, describe the behavior first and implement it from scratch. No copied, ported, translated or lightly rewritten snippets, examples, assets, prompts, articles or documentation. This rule also applies to material that would be legal to reuse elsewhere. New package dependencies, tracking, external scripts, real model calls and unsolicited promotion are out of scope.
+For a new fixture, add the smallest stream that demonstrates the behavior to `samples` in `docs/core.mjs`. An example with two events is often easier to debug than one with twenty. Define the expected result independently of the parser.
 
-1. Identify the original source of your contribution and disclose assistance, including AI tools. Do not submit anything whose origin or rights are uncertain.
-2. Add a small independent expected result and reproduce a failure before addressing it. Run `node --test` on Node 20+ and report the result. For UI changes, check narrow and wide screens plus the standalone build.
-3. Confirm you can contribute the changes under the [project permission notice](LICENSE). A maintainer must check scope, provenance, safety, tests and data handling before merging. Do not request access to credentials or privileged automation.
+Add a regression test in `test/`. Show the failing cut and a control that keeps the intended output. Run `node --test` on Node 20+. For UI changes, run `node scripts/pack.mjs chunkward.html` with a fresh output path and check the result in a browser at both wide and narrow sizes.
 
-Read [the publication rules](AGENTS.md) before sending a change. An issue is welcome even if you do not plan to write code.
+In the pull request, explain how you constructed the example and how you verified the result. Please submit only work you can share under the [project license](LICENSE). An issue is welcome even if you do not plan to write code.

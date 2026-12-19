@@ -1,4 +1,4 @@
-import { bytesFor, check, decoders, replay, samples, split } from './core.mjs';
+import { bytesFor, check, decoders, regression, replay, samples, split } from './core.mjs';
 
 const byId = id => document.getElementById(id);
 const selector = byId('fixture');
@@ -37,6 +37,7 @@ function move(offset) {
   }
   observed.classList.toggle('bad', bad);
   byId('share').textContent = 'Copy link';
+  updateTest();
   const params = new URLSearchParams({ fixture: selector.value, mode, cut: offset });
   if (location.protocol !== 'file:') history.replaceState(null, '', `#${params}`);
 }
@@ -81,14 +82,36 @@ selector.onchange = () => scan(mode);
 for (const button of modes) button.onclick = () => scan(button.dataset.mode, button.dataset.mode === 'buffered' ? +slider.value : 0);
 slider.oninput = () => move(+slider.value);
 byId('next').onclick = () => move(failures.find(offset => offset > +slider.value) ?? failures[0]);
-byId('save').onclick = () => {
-  const packet = replay(bytes, +slider.value, samples[selector.value].expected);
-  const file = new Blob([JSON.stringify(packet, null, 2)], { type: 'application/json' });
+function download(name, content, type) {
+  const file = new Blob([content], { type });
   const anchor = document.createElement('a');
   anchor.href = URL.createObjectURL(file);
-  anchor.download = `chunkward-${selector.value}-${slider.value}.json`;
+  anchor.download = name;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(anchor.href), 1500);
+}
+
+function updateTest() {
+  const language = byId('language').value;
+  const cut = Number(slider.value);
+  const stem = `${selector.value}_${cut}`;
+  const filename = language === 'node' ? `${stem}.test.mjs` : `test_${stem}.py`;
+  const source = regression(selector.value, cut, language);
+  byId('case-label').textContent = `${samples[selector.value].title} · ${cut} + ${bytes.length - cut} bytes. Two checks, no packages or API key.`;
+  byId('run-test').textContent = `${language === 'node' ? 'node --test' : 'python'} ${filename}`;
+  byId('source').textContent = source;
+  byId('download-test').onclick = () => download(filename, source, 'text/plain;charset=utf-8');
+}
+
+byId('jump').onclick = event => {
+  event.preventDefault();
+  byId('test-kit').scrollIntoView();
+  byId('language').focus({ preventScroll: true });
+};
+byId('language').onchange = updateTest;
+byId('save').onclick = () => {
+  const packet = replay(bytes, +slider.value, samples[selector.value].expected);
+  download(`chunkward-${selector.value}-${slider.value}.json`, JSON.stringify(packet, null, 2), 'application/json');
 };
 byId('share').onclick = async () => {
   try {

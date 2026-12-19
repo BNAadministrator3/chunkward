@@ -1,6 +1,6 @@
 # Chunkward
 
-**Find the byte that breaks your AI streaming client.** Feed your parser the same reply in different chunks, then turn the first failure into a regression test. No model, API key, proxy or package install.
+**Find the byte that breaks your AI streaming client.** Try every single split of an SSE reply, then save a standalone Python or Node.js regression test. No model, API key or package install.
 
 [Open the interactive lab](https://bnaadministrator3.github.io/chunkward/) · [Download the offline lab](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [中文说明](README.zh-CN.md)
 
@@ -12,9 +12,13 @@ two reads     Meet me at ���台 🚲 at 6.
 
 An HTTP read can end inside a character, a line, or a tool argument. Your model didn't change its mind. The client forgot what it had already read.
 
+**No clone needed:** [open the split inside 月](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138), select **Python or Node.js regression test**, then **Save test**. Run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to reproduce a failure in your own code.
+
+Or try [interleaved tool arguments](https://bnaadministrator3.github.io/chunkward/#fixture=tools&mode=frames&cut=145) · [a split across SSE lines](https://bnaadministrator3.github.io/chunkward/#fixture=lines&mode=frames&cut=43).
+
 ![The lab marks seven single cuts in orange and shows the damaged text at byte 138](media/lab.png)
 
-## Break it in 30 seconds
+## Scan every cut from the CLI
 
 Use Node.js 20+ in a clone. No `npm install` step.
 
@@ -83,6 +87,6 @@ Run `node --test` for the regression suite. Build a new standalone HTML file wit
 
 ## Have a split we missed?
 
-An especially useful report is a **small invented byte sequence** with a cut, the intended result and the observed result. [Report a case](https://github.com/BNAadministrator3/chunkward/issues/new?template=boundary.md) or read [the contribution rules](CONTRIBUTING.md). No production data, please.
+An especially useful report is a **small invented byte sequence** with a cut, the intended result and the observed result. [Report a case](https://github.com/BNAadministrator3/chunkward/issues/new?template=boundary.md) or [contribute a fixture](CONTRIBUTING.md). No production data, please.
 
-[License](LICENSE) · [Provenance](PROVENANCE.md)
+[License](LICENSE)

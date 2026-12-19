@@ -8,7 +8,13 @@ Chunkward 保留全部字节，只改变每次读取的长度。它能定位第�
 
 ![字节切点和解析前后的对照](media/lab.png)
 
-## 先看一次失败
+## 不用克隆，直接带走一个回归测试
+
+打开[切在“月”字中间的例子](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138)，点页面顶部的 **Python or Node.js regression test**，选择语言。可以先展开 **Inspect test source** 检查源码，再点 **Save test**。运行 `python test_chat_138.py` 或 `node --test chat_138.test.mjs` 即可，不用安装第三方包。
+
+下载的测试保留了 138 + 279 字节的读取边界，分别检查整包和分块后的 SSE 数据。自带的正确示例应该通过；把 `parse` 换成你的函数就能测自己的实现。如果返回格式不同，需要一起修改预期结果。也可以试试[两组工具参数交错返回](https://bnaadministrator3.github.io/chunkward/#fixture=tools&mode=frames&cut=145)。
+
+## 看看为什么会失败
 
 在网页上点橙色的小格，或用滑块移动切点。**Reset UTF-8** 每次读取都换解码器，**Reset SSE** 每次读取都丢弃未读完的事件，**Keep both** 保留状态。点 **Next mismatch** 跳转至下一处差异，点 **Replay JSON** 下载这次切分。离线版可直接用浏览器打开。
 

@@ -1,11 +1,9 @@
-## Which observable behavior changes?
+## What changes for someone using Chunkward?
 
-## What is the origin of each new file, example and asset?
+## How did you construct the example?
 
-Disclose any tools or AI assistance. Do not include private material.
+Include a synthetic fixture and split offset if applicable.
 
-## How did you check the result?
+## How did you verify the result?
 
-- [ ] I wrote this for the project, without copying or adapting third-party material.
-- [ ] I have the right to submit it under the project permission notice.
-- [ ] Examples are synthetic and I have included test results.
+Include the command you ran and the result you saw.

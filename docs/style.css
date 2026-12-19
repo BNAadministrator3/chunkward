@@ -67,6 +67,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; font: 18p
 .actions { flex-shrink: 0; gap: 8px; }
 .run { border-top: 1px solid var(--line); padding: 26px 0; }
 .run p { margin: 8px 0 16px; }
+.kit { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+#download-test { background: var(--ink); color: white; }
+details { margin: 14px 0; }
+summary { cursor: pointer; font-weight: 600; }
+#source { max-height: 22rem; overflow: auto; padding: 12px; background: white; border: 1px solid var(--line); font: 13px/1.45 var(--mono); }
 code { background: #e6ede3; padding: 14px 16px; border-radius: 8px; display: block; font: 14px/1.6 var(--mono); overflow-wrap: anywhere; }
 footer { margin-top: 12px; }
 @media (max-width: 770px) {

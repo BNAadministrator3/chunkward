@@ -1,5 +1,11 @@
 # Boundary testing in practice
 
+## Export a standalone regression test
+
+The lab can generate a Python 3.9+ `unittest` file or a Node 20+ `node:test` file at the selected offset. Each embeds two byte strings and the expected ordered SSE `data` payloads, including `[DONE]` if present. The example preserves UTF-8 state, then reads complete events from the joined text. It is a small control for these fixtures, not a general-purpose SSE client. It does not run your code in the browser.
+
+Keep the whole-input test as a control. Replace `parse` with your own fresh reader and adapt the expected value if you return semantic events rather than payload strings. If both tests fail, check the expected shape first. If only the split test fails, you have isolated a chunk-dependent change. For example, replacing the Python reader's incremental decode with a separate `part.decode('utf-8')` on each part of `chat` at 138 should break the split test but not the whole one.
+
 ## A meaningful assertion
 
 A parser that always returns `null` is perfectly invariant. To rule that out, compare the uncut pass with a value you chose independently. For example, this checks a real application contract: did both tool calls survive in the right order?
