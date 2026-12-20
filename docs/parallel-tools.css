@@ -1,0 +1,22 @@
+.brand { text-decoration: none; }
+.stream { padding: 16px 26px; }
+.event, .event div { display: flex; align-items: center; gap: 12px; }
+.event { margin: 8px 0; }
+.event span { width: 84px; font: 14px var(--mono); color: var(--muted); }
+.event code { min-width: 140px; font-size: 16px; padding: 8px 14px; }
+.comparison { margin: 0; padding: 26px; }
+.comparison div { border: 0; padding: 0; }
+.comparison p { color: #cde7d8; }
+.comparison .route { color: #a1edc2; font: 500 clamp(30px, 3.8vw, 46px)/1.4 Georgia, serif; margin: 6px 0; }
+.note { margin: 24px 0; }
+#share { flex-shrink: 0; }
+.run { max-width: 780px; }
+.run h2:not(:first-child) { margin-top: 30px; }
+@media (max-width: 770px) {
+  .comparison, .stream { padding: 16px; }
+  .comparison { gap: 22px; }
+  .event, .event div { gap: 6px; }
+  .event span { width: 58px; font-size: 12px; }
+  .event code { min-width: 0; font-size: 12px; padding: 7px; }
+  .event div { flex-wrap: wrap; }
+}

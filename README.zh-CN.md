@@ -6,6 +6,8 @@
 
 Chunkward 保留全部字节，只改变每次读取的长度。它能定位第一个出错的切点，也能把这次失败保存成其他语言可重放的 JSON。无需模型、密钥、代理服务器或安装第三方包。
 
+**如果每个切点都通过了呢？** 试试[并行工具参数实验](https://bnaadministrator3.github.io/chunkward/parallel-tools.html)：只把两个片段的返回顺序调换，JSON 依然合法，出发地和目的地却颠倒了。[查看对应的回归测试](examples/tools.test.mjs)。
+
 ![字节切点和解析前后的对照](media/lab.png)
 
 ## 不用克隆，直接带走一个回归测试

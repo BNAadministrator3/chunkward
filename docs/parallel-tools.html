@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parallel AI tool calls: valid JSON, wrong destination | Chunkward</title>
+  <meta name="description" content="Reorder streaming tool-call deltas. See how two valid JSON arguments can swap cities, and test a fix using the tool call index. No model or API key.">
+  <link rel="canonical" href="https://bnaadministrator3.github.io/chunkward/parallel-tools.html">
+  <meta property="og:title" content="Valid JSON. Wrong destination.">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Try a two-event experiment: why merging parallel AI tool calls by array position can send you the wrong way.">
+  <meta property="og:url" content="https://bnaadministrator3.github.io/chunkward/parallel-tools.html">
+  <meta property="og:image" content="https://bnaadministrator3.github.io/chunkward/parallel-tools.png">
+  <meta property="og:image:alt" content="A reversed batch produces Oslo to Lima by position and Lima to Oslo by call index.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="parallel-tools.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">Chunkward</a><span class="kicker">Stream lab / 02</span>
+    <a href="https://github.com/BNAadministrator3/chunkward">GitHub ↗</a>
+  </header>
+  <main>
+    <h1>Valid JSON. <em>Wrong destination.</em></h1>
+    <p class="lede">Two parallel tool calls should send you from <strong>Lima to Oslo</strong>. Change the order of their final fragments.</p>
+    <noscript>Enable JavaScript to switch orders. With reversed fragments, merging by position yields Oslo to Lima. The call index keeps the intended route.</noscript>
+    <section class="panel" aria-label="Parallel tool call experiment">
+      <div class="settings">
+        <strong>How the cities arrive</strong>
+        <div class="modes" role="group" aria-label="Order of final fragments">
+          <button data-order="ordered">In order</button><button data-order="reversed" aria-pressed="true">Reversed</button><button data-order="separate">One at a time</button>
+        </div>
+      </div>
+      <div class="stream">
+        <div class="event"><span>Event 1</span><div><code>0 · depart</code><code>1 · arrive</code></div></div>
+        <div id="fragments"></div>
+      </div>
+      <div class="lens comparison" aria-live="polite">
+        <div><h3>Merge by array position</h3><p class="route" id="position-route"></p><p id="position-detail"></p></div>
+        <div><h3>Merge by call index</h3><p class="route" id="index-route"></p><p id="index-detail"></p></div>
+      </div>
+    </section>
+    <div class="note"><p id="why"></p><button id="share">Copy this case</button></div>
+    <details><summary>Inspect the synthetic tool-call deltas</summary><pre id="source"></pre></details>
+    <section class="run">
+      <h2>Why a JSON check misses the swap</h2>
+      <p>The first event opens two argument strings, both with a city field. In the reversed batch the first closing fragment belongs to call 1, not call 0. Either city fits either field. Both strings parse, and both pass a check that only asks whether a city is a string.</p>
+      <p>In this single-choice example, group deltas by <strong>tool_calls[].index</strong> within the response. Append the argument text to the matching call. Parse only after the call is complete. Other protocols may use a different identifier.</p>
+      <h2>Test meaning as well as chunk boundaries</h2>
+      <p>Changing the order of events is different from splitting the same bytes into network reads. A reader can get every split consistently wrong. The <a href="https://github.com/BNAadministrator3/chunkward/blob/main/examples/tools.test.mjs">runnable regression test</a> checks both: three event schedules, each split at every byte, compared with the intended cities.</p>
+      <code>node --test examples/tools.test.mjs</code>
+      <p>Run from a clone of <a href="https://github.com/BNAadministrator3/chunkward">Chunkward</a> with Node.js 20+. Nothing is sent to a model and no tools run. This is a synthetic protocol example, not a claim about any provider.</p>
+      <a href="./#fixture=tools&amp;mode=frames&amp;cut=145">Try a different failure: cut an SSE event in two →</a>
+    </section>
+  </main>
+  <script type="module" src="parallel-tools.mjs"></script>
+</body>
+</html>

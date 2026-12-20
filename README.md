@@ -14,7 +14,9 @@ An HTTP read can end inside a character, a line, or a tool argument. Your model 
 
 **No clone needed:** [open the split inside 月](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138), select **Python or Node.js regression test**, then **Save test**. Run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to reproduce a failure in your own code.
 
-Or try [interleaved tool arguments](https://bnaadministrator3.github.io/chunkward/#fixture=tools&mode=frames&cut=145) · [a split across SSE lines](https://bnaadministrator3.github.io/chunkward/#fixture=lines&mode=frames&cut=43).
+**What if every cut passes?** [Swap two parallel tool calls](https://bnaadministrator3.github.io/chunkward/parallel-tools.html) and see how valid JSON can turn Lima → Oslo into Oslo → Lima. [Run the regression test](examples/tools.test.mjs).
+
+More byte splits: [interleaved tool arguments](https://bnaadministrator3.github.io/chunkward/#fixture=tools&mode=frames&cut=145) · [a split across SSE lines](https://bnaadministrator3.github.io/chunkward/#fixture=lines&mode=frames&cut=43).
 
 ![The lab marks seven single cuts in orange and shows the damaged text at byte 138](media/lab.png)
 
