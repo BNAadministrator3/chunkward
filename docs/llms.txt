@@ -16,6 +16,9 @@
 
 ## Code and scope
 
+- [Unicode lab](https://bnaadministrator3.github.io/chunkward/unicode.html): 13 synthetic texts with an ASCII control, English punctuation, multiple scripts, combining marks and joined emoji.
+- [Optional SDK checks](https://github.com/BNAadministrator3/chunkward/tree/main/examples/sdk): Node.js 22+ and separate dependencies. Injected fetch responses for Vercel AI SDK and LangChain.js, limited to synthetic chat text and tool-call cases.
+
 - [Repository and CLI](https://github.com/BNAadministrator3/chunkward): Node.js 20+ for local scans. A stable parser can still be consistently wrong. The fixture results are for small synthetic protocol subsets, not provider conformance tests.
 - [Parallel tool calls](https://bnaadministrator3.github.io/chunkward/parallel-tools.html): valid JSON with arguments assigned to the wrong calls.
 - [Python replay example](https://github.com/BNAadministrator3/chunkward/blob/main/examples/replay.py): accepts an individual packet, not the whole catalog. Compares decoded text, not tool semantics.

@@ -1,0 +1,12 @@
+.brand { text-decoration: none; }
+#map { grid-template-columns: repeat(var(--cuts), minmax(0, 1fr)); }
+#map i { height: 36px; }
+.comparison p { color: white; font-size: 26px; margin-top: 6px; overflow-wrap: anywhere; }
+.run { max-width: 800px; }
+.run h2:not(:first-child) { margin-top: 26px; }
+@media (max-width: 770px) {
+  #map { grid-template-columns: repeat(30, minmax(0, 1fr)); }
+  #map i { height: 15px; }
+  select { min-width: 0; }
+  .comparison p { font-size: 20px; }
+}

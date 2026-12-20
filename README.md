@@ -4,7 +4,7 @@
 
 [Open the interactive lab](https://bnaadministrator3.github.io/chunkward/) · [Download the offline lab](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [中文说明](README.zh-CN.md)
 
-**Testing an LLM streaming parser?** [SSE test fixtures (JSON)](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [Plain-text index](https://bnaadministrator3.github.io/chunkward/llms.txt). Each case includes two exact reads and an expected result. Inspect the data without cloning this repository or running its code.
+[Try 13 Unicode samples](https://bnaadministrator3.github.io/chunkward/unicode.html) · [Test Vercel AI SDK and LangChain.js](examples/sdk/README.md) · [SSE test fixtures (JSON)](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [Plain-text index](https://bnaadministrator3.github.io/chunkward/llms.txt)
 
 ```text
 one read      Meet me at 月台 🚲 at 6.
@@ -12,7 +12,7 @@ two reads     Meet me at ���台 🚲 at 6.
                        E6 | 9C 88     ← cut after byte 138, inside 月
 ```
 
-An HTTP read can end inside a character, a line, or a tool argument. Your model didn't change its mind. The client forgot what it had already read.
+An HTTP read can end inside a character, a line, or a tool argument. Even English can break: [split the apostrophe in “It’s”](https://bnaadministrator3.github.io/chunkward/unicode.html#sample=english&cut=42), then compare it with an ASCII-only control.
 
 **No clone needed:** [open the split inside 月](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138), select **Python or Node.js regression test**, then **Save test**. Run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to reproduce a failure in your own code.
 
@@ -41,6 +41,19 @@ node chunkward.mjs check examples/stream.mjs --fixture lines
 ```
 
 These should pass. The [buffered control](docs/core.mjs) is deliberately simple; the [incremental example](examples/stream.mjs) dispatches complete SSE payloads before the stream ends.
+
+## Replay through Vercel AI SDK and LangChain.js
+
+The [optional SDK example](examples/sdk/README.md) injects the same byte chunks into both clients' Chat Completions readers. It checks text, finish reasons, tool IDs and parsed arguments. No API calls or tool execution. Only this example requires npm packages and Node.js 22+.
+
+```sh
+cd examples/sdk
+npm install --ignore-scripts --no-audit --no-fund
+node verify.mjs --full
+cd ../..
+```
+
+The full run covers 418 text plans and 534 parallel tool plans **per client**. These are independent checks against specific package versions and synthetic responses, not official integrations or guarantees about live providers.
 
 ## Test your code, not our demo
 
@@ -85,7 +98,7 @@ Why assert an expected value too? A parser can consistently assign one call's ar
 
 ## Take one failure to another language
 
-The [fixture catalog](docs/fixtures.json) is plain JSON for test runners, coding agents and humans. For example, after saving it as `fixtures.json`, Python can reconstruct the two reads without any dependencies:
+The [fixture catalog](docs/fixtures.json) is plain JSON for test runners, coding agents and humans. Each case includes two exact reads and an expected result. For example, after saving it as `fixtures.json`, Python can reconstruct the two reads without any dependencies:
 
 ```python
 import json

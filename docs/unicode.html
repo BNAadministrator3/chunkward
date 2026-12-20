@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why an English AI reply can break UTF-8 streaming | Chunkward</title>
+  <meta name="description" content="Split a synthetic SSE response at every byte. Compare English punctuation, Arabic, Hindi, CJK, combining accents and emoji. Export exact bytes as JSON.">
+  <link rel="canonical" href="https://bnaadministrator3.github.io/chunkward/unicode.html">
+  <meta property="og:title" content="It’s just an apostrophe. Why did the stream break?">
+  <meta property="og:description" content="Slide a byte boundary through 13 synthetic AI replies and compare two UTF-8 decoders.">
+  <meta property="og:image" content="https://bnaadministrator3.github.io/chunkward/unicode.png">
+  <meta property="og:image:alt" content="An English curly apostrophe cut between two UTF-8 bytes renders as replacement characters.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bnaadministrator3.github.io/chunkward/unicode.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="unicode.css">
+</head>
+<body>
+  <header><a class="brand" href="./">Chunkward</a><span class="kicker">Stream lab / 03</span><a href="https://github.com/BNAadministrator3/chunkward">GitHub ↗</a></header>
+  <main>
+    <h1>It’s just <em>an apostrophe.</em></h1>
+    <p class="lede">The curly apostrophe in “It’s” takes three UTF-8 bytes. What if the first read ends after just one?</p>
+    <noscript>This experiment needs JavaScript. A decoder that keeps state across reads can reconstruct the character.</noscript>
+    <section class="panel" aria-label="Choose a synthetic reply and move a byte boundary">
+      <div class="settings"><label>Sample <select id="sample"></select></label><button id="compare">Try ASCII instead</button></div>
+      <div class="scan">
+        <div class="stats"><h2 id="headline"></h2><div class="legend"><span>Stable</span><span>Mismatch</span></div></div>
+        <div id="map" aria-hidden="true"></div>
+        <div class="controls"><label for="cut">Cut <output id="position"></output></label><input type="range" min="1" id="cut" aria-label="Cut after byte"><button id="next">Next mismatch →</button></div>
+      </div>
+      <div class="lens">
+        <div class="line"><strong>UTF-8 bytes</strong><div class="hex"><span id="left"></span><b>╱</b><span id="right"></span></div><span id="state"></span></div>
+        <div class="comparison" aria-live="polite">
+          <div><h3>New decoder per read</h3><p><bdi id="reset"></bdi></p></div>
+          <div><h3>One decoder for the stream</h3><p><bdi id="kept"></bdi></p></div>
+        </div>
+      </div>
+    </section>
+    <div class="note"><p id="explanation"></p><div class="actions"><button id="share">Copy link</button><button id="save">↓ Replay JSON</button></div></div>
+    <section class="run"><h2>What the bars mean</h2>
+      <p>Each bar is one possible split in the complete SSE response, including its JSON wrapper and end marker. Orange marks cuts where restarting the decoder changes the text. These counts describe these exact strings, not the risk for an entire language.</p>
+      <p>A cut between the letters of a word is fine. So is a cut between complete code points of a joined emoji, if the decoded text is later concatenated. Rendering partial graphemes as they arrive is a separate UI concern.</p>
+      <h2>Try the fix</h2>
+      <p>Use one TextDecoder per response, pass <strong>{ stream: true }</strong> on each read and flush once at the end. Keep unfinished SSE lines between reads too. <a href="https://github.com/BNAadministrator3/chunkward/blob/main/examples/stream.mjs">See the incremental reader</a>.</p>
+      <p>Run all 13 samples with Node.js 20+ in a clone. No packages or model calls.</p>
+      <code>node --test test/unicode.test.mjs</code>
+      <p><a href="./">Try the full SSE lab</a> · <a href="./parallel-tools.html">Explore parallel calls</a> · <a href="https://github.com/BNAadministrator3/chunkward/tree/main/examples/sdk">Check two real SDKs</a></p>
+    </section>
+  </main>
+  <script type="module" src="unicode.mjs"></script>
+</body>
+</html>

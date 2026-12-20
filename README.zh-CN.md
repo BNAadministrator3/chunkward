@@ -2,6 +2,10 @@
 
 [在线实验室](https://bnaadministrator3.github.io/chunkward/) · [下载离线单文件](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [English](README.md)
 
+[为什么英文里的弯引号也会乱码？](https://bnaadministrator3.github.io/chunkward/unicode.html) 试试 13 组文本，切换英语标点、阿拉伯语、中文、组合重音和 Emoji。切点数只描述样例，不代表某种语言的出错率。
+
+**框架使用者：** [Vercel AI SDK 与 LangChain.js 离线对照](examples/sdk/README.md)。仅这组可选示例需要 Node.js 22+ 和额外依赖。在 `examples/sdk` 目录运行 `npm install --ignore-scripts --no-audit --no-fund`，再运行 `node verify.mjs --full`。每个客户端检查 418 种文本分块和 534 种并行工具分块，对照调用 ID、参数及完成状态。不调用模型或执行工具，也不代表官方认证。
+
 **给开发者、编程 Agent 和测试工具：** [四组 SSE 测试数据（JSON）](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [纯文本索引](https://bnaadministrator3.github.io/chunkward/llms.txt)。不必克隆仓库或运行项目代码。读取 `cases.chat.packet`，将 `chunksHex` 中的两个十六进制字符串分别还原为字节，依次交给同一个解析器，再与 `expected` 比较。另有 `tools`、`lines`、`responses` 三组样例。用于 CI 时建议固定到已审阅的提交。
 
 同样一条回复，整包读取是 `Meet me at 月台 🚲 at 6.`，拆成两次读取却变成 `Meet me at ���台 🚲 at 6.`。不是模型改了答案，而是客户端把“月”的三个 UTF-8 字节 `E6 9C 88` 拆开后分别解码了。
