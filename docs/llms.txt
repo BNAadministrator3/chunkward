@@ -1,0 +1,22 @@
+# Chunkward
+
+> Synthetic Server-Sent Events (SSE) test fixtures for LLM streaming parsers. A replay supplies exact read boundaries and an independent expected result. No model, credentials, package installation or live tool execution is involved.
+
+## Data
+
+- [Four replay fixtures, JSON](https://bnaadministrator3.github.io/chunkward/fixtures.json): each entry in cases has a purpose and a packet in the chunkward/1 format. The packet contains plan, chunksHex and expected. The plan is the number of bytes in the first read, not a character index.
+- [Replay contract and limitations](https://github.com/BNAadministrator3/chunkward/blob/main/GUIDE.md): each chunksHex string represents one read. Hex decoding produces bytes; Unicode decoding is stateful across reads. The expected value includes text, completion and calls with argument strings in call-index order.
+
+## Cases
+
+- [chat](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138): the first read ends inside a three-byte UTF-8 character.
+- [tools](https://bnaadministrator3.github.io/chunkward/#fixture=tools&mode=reset&cut=407): two interleaved calls finish in reverse order, with a split inside one argument.
+- [lines](https://bnaadministrator3.github.io/chunkward/#fixture=lines&mode=frames&cut=82): a CR and LF arrive separately in a multiline SSE event.
+- [responses](https://bnaadministrator3.github.io/chunkward/#fixture=responses&mode=reset&cut=286): a four-byte emoji spans two reads in a named text delta.
+
+## Code and scope
+
+- [Repository and CLI](https://github.com/BNAadministrator3/chunkward): Node.js 20+ for local scans. A stable parser can still be consistently wrong. The fixture results are for small synthetic protocol subsets, not provider conformance tests.
+- [Parallel tool calls](https://bnaadministrator3.github.io/chunkward/parallel-tools.html): valid JSON with arguments assigned to the wrong calls.
+- [Python replay example](https://github.com/BNAadministrator3/chunkward/blob/main/examples/replay.py): accepts an individual packet, not the whole catalog. Compares decoded text, not tool semantics.
+- [License](https://github.com/BNAadministrator3/chunkward/blob/main/LICENSE): project-specific permission notice.

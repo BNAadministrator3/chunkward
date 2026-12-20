@@ -4,6 +4,8 @@
 
 [Open the interactive lab](https://bnaadministrator3.github.io/chunkward/) · [Download the offline lab](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [中文说明](README.zh-CN.md)
 
+**Testing an LLM streaming parser?** [SSE test fixtures (JSON)](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [Plain-text index](https://bnaadministrator3.github.io/chunkward/llms.txt). Each case includes two exact reads and an expected result. Inspect the data without cloning this repository or running its code.
+
 ```text
 one read      Meet me at 月台 🚲 at 6.
 two reads     Meet me at ���台 🚲 at 6.
@@ -82,6 +84,20 @@ This [runnable example](examples/tools.test.mjs) reads a Web `Response` and chec
 Why assert an expected value too? A parser can consistently assign one call's arguments to another. With identical argument shapes, both JSON objects can still be valid. Matching the uncut result alone would miss the mistake. Accumulate by `tool_calls[].index`, including when only one call appears in a read.
 
 ## Take one failure to another language
+
+The [fixture catalog](docs/fixtures.json) is plain JSON for test runners, coding agents and humans. For example, after saving it as `fixtures.json`, Python can reconstruct the two reads without any dependencies:
+
+```python
+import json
+from pathlib import Path
+
+catalog = json.loads(Path('fixtures.json').read_bytes())
+packet = catalog['cases']['chat']['packet']
+reads = [bytes.fromhex(part) for part in packet['chunksHex']]
+assert list(map(len, reads)) == [138, 279]
+```
+
+Pass the reads separately to your parser and compare its result with `packet['expected']`. Other case keys: `tools`, `lines`, `responses`. The catalog contains synthetic data, not executable tools. For a reproducible CI input, pin the file to a reviewed commit rather than fetching the latest copy at test time.
 
 Click **Replay JSON** in the lab or run:
 

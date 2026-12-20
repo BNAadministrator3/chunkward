@@ -2,6 +2,8 @@
 
 [在线实验室](https://bnaadministrator3.github.io/chunkward/) · [下载离线单文件](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [English](README.md)
 
+**给开发者、编程 Agent 和测试工具：** [四组 SSE 测试数据（JSON）](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [纯文本索引](https://bnaadministrator3.github.io/chunkward/llms.txt)。不必克隆仓库或运行项目代码。读取 `cases.chat.packet`，将 `chunksHex` 中的两个十六进制字符串分别还原为字节，依次交给同一个解析器，再与 `expected` 比较。另有 `tools`、`lines`、`responses` 三组样例。用于 CI 时建议固定到已审阅的提交。
+
 同样一条回复，整包读取是 `Meet me at 月台 🚲 at 6.`，拆成两次读取却变成 `Meet me at ���台 🚲 at 6.`。不是模型改了答案，而是客户端把“月”的三个 UTF-8 字节 `E6 9C 88` 拆开后分别解码了。
 
 Chunkward 保留全部字节，只改变每次读取的长度。它能定位第一个出错的切点，也能把这次失败保存成其他语言可重放的 JSON。无需模型、密钥、代理服务器或安装第三方包。
