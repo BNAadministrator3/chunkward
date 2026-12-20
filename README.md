@@ -55,6 +55,8 @@ cd ../..
 
 The full run covers 418 text plans and 534 parallel tool plans **per client**. These are independent checks against specific package versions and synthetic responses, not official integrations or guarantees about live providers.
 
+**Can a reply look complete but still be interrupted?** Run `node verify.mjs --completion` in `examples/sdk`. The [completion checks](examples/sdk/README.md#do-not-treat-text-as-completion) keep every word and tool argument intact while independently removing `finish_reason` and `[DONE]`. You can also import the helper into your own tests without installing either SDK.
+
 ## Test your code, not our demo
 
 Write a local `adapter.mjs` next to the CLI. Create fresh parser state **on every call**. Return just the observable output: text, ordered tool arguments, final state, or a sequence of UI updates. Leave out clocks, random IDs and read counts.

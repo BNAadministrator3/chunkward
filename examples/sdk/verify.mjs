@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { asResponse, bytesFor, check, samples } from '../../docs/core.mjs';
+import { asResponse, bytesFor, check } from '../../docs/core.mjs';
+import { expected, verifyCompletion } from './completion.mjs';
 
 const baseURL = 'https://replay.invalid/v1';
 const apiKey = 'synthetic-placeholder';
@@ -66,16 +67,14 @@ function adapter(reader) {
   };
 }
 
-const expected = {
-  chat: { text: samples.chat.expected.text, calls: [], finish: 'stop' },
-  tools: { text: '', calls: [
-    { id: 'call_0', name: 'route', input: { stop: '北門' } },
-    { id: 'call_1', name: 'clock', input: { hour: 18 } }
-  ], finish: 'tool-calls' }
-};
-
 const full = process.argv.includes('--full');
 for (const reader of [vercel, langchain]) {
+  if (process.argv.includes('--completion')) {
+    const results = await verifyCompletion(adapter(reader));
+    const missing = results.filter(row => !row.hasReason).map(row => row.finish ?? 'absent');
+    console.log(`PASS ${reader.name}: ${results.length} completion checks; missing reason: ${[...new Set(missing)].join(', ')}`);
+    if (!full) continue;
+  }
   for (const [name, value] of Object.entries(expected)) {
     const bytes = bytesFor(name);
     const plans = full ? [undefined] : [name === 'chat' ? 138 : 407, 'mixed', 'bytes'];
