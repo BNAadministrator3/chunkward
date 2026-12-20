@@ -2,6 +2,8 @@
 
 [在线实验室](https://bnaadministrator3.github.io/chunkward/) · [下载离线单文件](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [English](README.md)
 
+**先试一次：** 打开[第 138 字节的切点](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138)，把 **Reset UTF-8** 切换成 **Keep both**。输入字节没有改变，乱码却恢复成了“月”。点 **Python or Node.js regression test** 就能带走这组测试。
+
 [为什么英文里的弯引号也会乱码？](https://bnaadministrator3.github.io/chunkward/unicode.html) 试试 13 组文本，切换英语标点、阿拉伯语、中文、组合重音和 Emoji。切点数只描述样例，不代表某种语言的出错率。
 
 **文字都收到了，回复就一定完成了吗？** 安装下方可选依赖后，在 `examples/sdk` 中运行 `node verify.mjs --completion`。保持正文和工具参数不变，分别移除 `finish_reason` 和 `[DONE]`，检查客户端是否误报完成。也可直接在自己的测试中使用[无第三方依赖的验证函数](examples/sdk/completion.mjs)。

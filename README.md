@@ -1,10 +1,10 @@
 # Chunkward
 
-**Find the byte that breaks your AI streaming client.** Try every single split of an SSE reply, then save a standalone Python or Node.js regression test. No model, API key or package install.
+**Find the byte that breaks your AI streaming client.** Split the same server-sent events (SSE) at every byte boundary, then save a standalone Python or Node.js regression test. No model, API key or package install.
 
 [Open the interactive lab](https://bnaadministrator3.github.io/chunkward/) · [Download the offline lab](https://github.com/BNAadministrator3/chunkward/releases/latest/download/chunkward.html) · [中文说明](README.zh-CN.md)
 
-[Try 13 Unicode samples](https://bnaadministrator3.github.io/chunkward/unicode.html) · [Test Vercel AI SDK and LangChain.js](examples/sdk/README.md) · [SSE test fixtures (JSON)](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [Plain-text index](https://bnaadministrator3.github.io/chunkward/llms.txt)
+**Try it:** [Open byte 138](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138). Switch from **Reset UTF-8** to **Keep both**. The broken character comes back without changing a single byte.
 
 ```text
 one read      Meet me at 月台 🚲 at 6.
@@ -14,7 +14,9 @@ two reads     Meet me at ���台 🚲 at 6.
 
 An HTTP read can end inside a character, a line, or a tool argument. Even English can break: [split the apostrophe in “It’s”](https://bnaadministrator3.github.io/chunkward/unicode.html#sample=english&cut=42), then compare it with an ASCII-only control.
 
-**No clone needed:** [open the split inside 月](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138), select **Python or Node.js regression test**, then **Save test**. Run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to reproduce a failure in your own code.
+**No clone needed:** select **Python or Node.js regression test**, choose a runtime, then **Save test**. At cut 138, run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to test your own code.
+
+[Test Vercel AI SDK and LangChain.js](examples/sdk/README.md) · [SSE test fixtures (JSON)](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [Plain-text index](https://bnaadministrator3.github.io/chunkward/llms.txt)
 
 **What if every cut passes?** [Swap two parallel tool calls](https://bnaadministrator3.github.io/chunkward/parallel-tools.html) and see how valid JSON can turn Lima → Oslo into Oslo → Lima. [Run the regression test](examples/tools.test.mjs).
 

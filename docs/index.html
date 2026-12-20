@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Split one AI reply at every byte. Inspect UTF-8, SSE and parallel tool-call failures and download a replay. Runs in the browser.">
+  <meta name="description" content="Find where an SSE reply breaks your AI client. Compare a broken decoder with a working one and export a Python or Node.js test. No signup or API key.">
+  <link rel="canonical" href="https://bnaadministrator3.github.io/chunkward/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bnaadministrator3.github.io/chunkward/">
+  <meta property="og:title" content="Same bytes. Different reply. | Chunkward">
+  <meta property="og:description" content="Split a streaming AI reply inside a character, compare the results and take the failing case back to your test suite.">
+  <meta property="og:image" content="https://bnaadministrator3.github.io/chunkward/lab-preview.png">
+  <meta property="og:image:alt" content="A split at byte 138 changes one character into three replacement characters in a streaming reply.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#faf9f4">
   <title>Chunkward — AI stream boundary lab</title>
   <link rel="icon" href="data:,">
@@ -18,7 +26,7 @@
   </header>
   <main>
     <h1>Same bytes. <em>Different reply.</em></h1>
-    <p class="lede">Find a broken read. Save a <a href="#test-kit" id="jump">Python or Node.js test</a> or <a href="https://bnaadministrator3.github.io/chunkward/unicode.html">try 13 Unicode samples</a>.</p>
+    <p class="lede">Select <strong>Keep both</strong> to fix the split, or save this case as a <a href="#test-kit" id="jump">Python or Node.js regression test</a>.</p>
     <noscript>This lab needs JavaScript. You can also run the CLI with Node.js.</noscript>
     <section class="panel">
       <div class="settings">
@@ -58,6 +66,7 @@
       <p>The example keeps both reads intact and checks the SSE data payloads, not the simulated decoder above. Replace <strong>parse</strong> with your client. If it returns another shape, adjust the expected result too.</p>
     </section>
     <section class="run"><h2>Scan every cut</h2><p>Clone the repository and swap the example for a local module that takes an array of byte chunks and returns JSON.</p><code id="command"></code></section>
+    <section class="run"><h2>Can this happen in English?</h2><p>Yes. A curly apostrophe spans three UTF-8 bytes. <a href="https://bnaadministrator3.github.io/chunkward/unicode.html">Try 13 Unicode samples →</a></p></section>
     <section class="run"><h2>What if every split passes?</h2><p>Two tool calls can return valid JSON and still swap cities. <a href="https://bnaadministrator3.github.io/chunkward/parallel-tools.html">Try the parallel tool call experiment →</a></p></section>
     <section class="run"><h2>Just need the test data?</h2><p>Four synthetic SSE streams, exact byte splits and expected results for an LLM streaming parser. <a href="https://bnaadministrator3.github.io/chunkward/fixtures.json">JSON fixtures</a> · <a href="https://bnaadministrator3.github.io/chunkward/llms.txt">Plain-text index</a></p></section>
   </main>
