@@ -14,7 +14,7 @@ two reads     Meet me at ���台 🚲 at 6.
 
 An HTTP read can end inside a character, a line, or a tool argument. Even English can break: [split the apostrophe in “It’s”](https://bnaadministrator3.github.io/chunkward/unicode.html#sample=english&cut=42), then compare it with an ASCII-only control.
 
-**No clone needed:** select **Python or Node.js regression test**, choose a runtime, then **Save test**. At cut 138, run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to test your own code.
+**No clone needed:** open the [Python case](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138) or [Node.js case](https://bnaadministrator3.github.io/chunkward/#fixture=chat&mode=reset&cut=138&runtime=node). Select **Python or Node.js regression test**, then **Save test**. Run `python test_chat_138.py` or `node --test chat_138.test.mjs`. Both checks should pass with the included stateful reader. Replace `parse` with your reader to test your own code. **Copy link** preserves the fixture, decoder, cut and runtime for a teammate.
 
 [Test Vercel AI SDK and LangChain.js](examples/sdk/README.md) · [SSE test fixtures (JSON)](https://bnaadministrator3.github.io/chunkward/fixtures.json) · [Plain-text index](https://bnaadministrator3.github.io/chunkward/llms.txt)
 

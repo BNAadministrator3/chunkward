@@ -36,10 +36,7 @@ function move(offset) {
     observed.textContent = 'Incomplete JSON event';
   }
   observed.classList.toggle('bad', bad);
-  byId('share').textContent = 'Copy link';
   updateTest();
-  const params = new URLSearchParams({ fixture: selector.value, mode, cut: offset });
-  if (location.protocol !== 'file:') history.replaceState(null, '', `#${params}`);
 }
 
 async function scan(next, requested) {
@@ -74,6 +71,7 @@ function load() {
   const params = new URLSearchParams(location.hash.slice(1));
   const name = params.get('fixture');
   const choice = params.get('mode');
+  byId('language').value = params.get('runtime') === 'node' ? 'node' : 'python';
   selector.value = Object.hasOwn(samples, name) ? name : 'chat';
   scan(Object.hasOwn(decoders, choice) ? choice : 'reset', Number(params.get('cut')));
 }
@@ -101,6 +99,12 @@ function updateTest() {
   byId('run-test').textContent = `${language === 'node' ? 'node --test' : 'python'} ${filename}`;
   byId('source').textContent = source;
   byId('download-test').onclick = () => download(filename, source, 'text/plain;charset=utf-8');
+  byId('share').textContent = 'Copy link';
+  if (location.protocol !== 'file:') {
+    const params = new URLSearchParams({ fixture: selector.value, mode, cut });
+    if (language === 'node') params.set('runtime', 'node');
+    history.replaceState(null, '', `#${params}`);
+  }
 }
 
 byId('jump').onclick = event => {
